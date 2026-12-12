@@ -1,0 +1,75 @@
+/* Bootstrap отвечает за сетку и компоненты; здесь только оформление магазина. */
+:root {
+  --shop-ink: #233a33;
+  --shop-green: #295a49;
+  --shop-muted: #62695f;
+  --shop-paper: #f7f6f1;
+  --shop-line: #dcded5;
+}
+body { color: var(--shop-ink); background: var(--shop-paper); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+a { text-underline-offset: .22em; }
+.btn { --bs-btn-padding-x: 1.3rem; --bs-btn-padding-y: .75rem; --bs-btn-border-radius: .65rem; font-weight: 600; }
+.btn-primary { --bs-btn-bg: #295a49; --bs-btn-border-color: #295a49; --bs-btn-hover-bg: #204737; --bs-btn-hover-border-color: #204737; --bs-btn-active-bg: #183a2c; --bs-btn-active-border-color: #183a2c; --bs-btn-disabled-bg: #295a49; --bs-btn-disabled-border-color: #295a49; }
+.btn-outline-primary { --bs-btn-color: #295a49; --bs-btn-border-color: #295a49; --bs-btn-hover-bg: #295a49; --bs-btn-hover-border-color: #295a49; --bs-btn-active-bg: #204737; --bs-btn-active-border-color: #204737; }
+.text-secondary { color: var(--shop-muted) !important; }
+.text-bg-success { background: #295a49 !important; }
+.badge-soft { color: #344c3e; background: #e3ebdf; }
+.bg-shop-light { background: #ecefe6; }
+.skip-link { position: absolute; top: -5rem; left: 1rem; z-index: 2000; padding: .75rem 1rem; background: white; color: #233a33; }
+.skip-link:focus { top: .5rem; }
+:focus-visible { outline: 3px solid #8c551c; outline-offset: 4px; }
+.site-header { background: rgba(247, 246, 241, .97); border-bottom: 1px solid var(--shop-line); }
+.navbar-brand { font-size: 1.7rem; letter-spacing: -.09em; font-weight: 800; color: var(--shop-ink); }
+.brand-dot { display: inline-block; width: .55rem; height: .55rem; margin-left: .35rem; border-radius: 50%; background: #bc7746; }
+.navbar-nav .nav-link { padding: .65rem 1rem !important; color: #505b51; }
+.navbar-nav .nav-link.active { color: #1b4434; font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; }
+.eyebrow { color: #596950; text-transform: uppercase; letter-spacing: .14em; font-size: .75rem; font-weight: 750; }
+.hero { padding-block: clamp(2.5rem, 6vw, 5.5rem); }
+.hero h1 { font-size: clamp(2.8rem, 5vw, 5rem); letter-spacing: -.055em; line-height: 1.04; }
+.hero .lead { max-width: 32rem; }
+.hero-visual { position: relative; background: #e6e9df; border-radius: 1.8rem 1.8rem 5rem 1.8rem; overflow: hidden; }
+.hero-visual img { width: 100%; max-height: 480px; object-fit: contain; }
+.hero-caption { position: absolute; bottom: 1.1rem; left: 1.25rem; right: 1.25rem; }
+.section-title { letter-spacing: -.035em; }
+.product-card { border: 1px solid var(--shop-line); border-radius: 1rem; overflow: hidden; background: #fff; transition: box-shadow .2s ease, transform .2s ease; }
+.product-card:hover { box-shadow: 0 .7rem 1.8rem #233a3310; transform: translateY(-3px); }
+.product-card .card-img-top { aspect-ratio: 4 / 3; object-fit: contain; background: #eff0e8; }
+.product-card .card-title { font-size: 1.15rem; }
+.product-card .card-title a { color: var(--shop-ink); text-decoration: none; }
+.product-card .card-title a:hover { text-decoration: underline; }
+.price { font-size: 1.22rem; font-weight: 750; white-space: nowrap; }
+.feature-panel { border: 1px solid var(--shop-line); background: #fff; border-radius: 1rem; }
+.feature-number { color: #64745d; font-family: ui-monospace, monospace; font-size: .8rem; }
+.page-intro { padding-block: 2.5rem 1.5rem; }
+.page-intro h1 { font-size: clamp(2.1rem, 4vw, 3.5rem); letter-spacing: -.04em; }
+.breadcrumb { --bs-breadcrumb-divider: '›'; font-size: .9rem; }
+.breadcrumb a { color: #456451; }
+.breadcrumb-item.active { color: #62695f; }
+.catalog-toolbar { border-bottom: 1px solid var(--shop-line); padding-bottom: 1.5rem; }
+.product-image { width: 100%; border-radius: 1.5rem; background: #e9ede2; }
+.accordion { --bs-accordion-active-bg: #e8eee3; --bs-accordion-active-color: #233a33; --bs-accordion-btn-focus-box-shadow: 0 0 0 .2rem #295a4930; }
+.accordion-button { font-weight: 650; }
+.form-control:focus, .form-select:focus, .form-check-input:focus { border-color: #62836c; box-shadow: 0 0 0 .25rem #295a4925; }
+.form-check-input:checked { background-color: #295a49; border-color: #295a49; }
+.form-label, .form-check-label { font-weight: 550; }
+.order-summary { top: 1.5rem; }
+.order-thumbnail { width: 92px; height: 92px; border-radius: .75rem; object-fit: contain; background: #edf0e7; }
+.site-footer { border-top: 1px solid var(--shop-line); }
+.site-footer a { color: #425f4d; }
+.alert-info { --bs-alert-bg: #eaf0e6; --bs-alert-color: #294634; --bs-alert-border-color: #d3dfcc; }
+.modal-content { border-radius: 1.2rem; }
+@media (max-width: 575.98px) {
+  .hero-visual { border-bottom-right-radius: 2rem; }
+  .hero h1 { font-size: 2.8rem; }
+  .hero-caption { position: static; padding: 0 1.25rem 1.25rem; }
+  .product-card .card-body { padding: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
+}
+
+/* Mobile: avoid grid overflow from long content; preserve Bootstrap columns. */
+html, body { overflow-x: clip; max-width: 100%; }
+.hero h1 { overflow-wrap: anywhere; }
+.product-card .card-body { overflow-wrap: anywhere; }
+.accordion-button { overflow-wrap: anywhere; }

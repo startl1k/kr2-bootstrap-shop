@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-labelledby="title desc">
+<title id="title">Настольная лампа «Луч»</title><desc id="desc">Оригинальная иллюстрация зелёной металлической лампы на тёплом светлом фоне.</desc>
+<rect width="640" height="480" fill="#e6e9df"/><circle cx="414" cy="173" r="126" fill="#f2eedc"/><path d="M0 381h640v99H0z" fill="#d6dcca"/><ellipse cx="325" cy="410" rx="157" ry="21" fill="#b9c3ad"/>
+<path d="m334 183 104 208H249z" fill="#f7f0cb" opacity=".7"/><path d="m315 165 42 22-88 187-21-10z" fill="#4a6650"/><path d="m309 165 19 10-69 183-11-5z" fill="#75916d"/>
+<rect x="236" y="359" width="26" height="37" rx="7" fill="#294d3d"/><path d="M202 390q52-26 107 0l13 18H188z" fill="#315b43"/><ellipse cx="255" cy="407" rx="68" ry="10" fill="#254535"/>
+<path d="M276 108q81-36 120 56l-142 39q-10-63 22-95" fill="#355b43"/><path d="M279 109q38-17 65 0-55-6-68 79l-22 15q-9-62 25-94" fill="#527754"/><ellipse cx="324" cy="184" rx="74" ry="15" transform="rotate(-15 324 184)" fill="#1f3b2e"/><ellipse cx="324" cy="183" rx="55" ry="9" transform="rotate(-15 324 183)" fill="#f6dea4"/>
+<path d="M306 410c37 17 92-7 112 14s-11 23 31 25" fill="none" stroke="#567055" stroke-width="5" stroke-linecap="round"/>
+</svg>

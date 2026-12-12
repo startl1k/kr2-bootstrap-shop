@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-labelledby="title desc">
+<title id="title">Наушники «Ритм»</title><desc id="desc">Оригинальная иллюстрация накладных наушников песочного цвета.</desc>
+<rect width="640" height="480" fill="#eee7dc"/><circle cx="328" cy="240" r="169" fill="#e4d8c6"/><ellipse cx="322" cy="410" rx="135" ry="20" fill="#cabcaa"/>
+<path d="M192 274v-58a128 128 0 0 1 256 0v58" fill="none" stroke="#796c59" stroke-width="34"/><path d="M194 214a126 126 0 0 1 252 0" fill="none" stroke="#c6b493" stroke-width="23"/><path d="M207 187a116 116 0 0 1 226 0" fill="none" stroke="#e9dcc5" stroke-width="8"/>
+<rect x="175" y="232" width="69" height="143" rx="32" fill="#a49172" transform="rotate(-12 209 304)"/><rect x="194" y="240" width="47" height="130" rx="23" fill="#d1c09f" transform="rotate(-12 217 305)"/><rect x="226" y="249" width="18" height="111" rx="9" fill="#6f6658" transform="rotate(-12 235 304)"/>
+<rect x="396" y="232" width="69" height="143" rx="32" fill="#a49172" transform="rotate(12 430 304)"/><rect x="399" y="240" width="47" height="130" rx="23" fill="#d1c09f" transform="rotate(12 422 305)"/><rect x="396" y="249" width="18" height="111" rx="9" fill="#6f6658" transform="rotate(12 405 304)"/>
+<circle cx="430" cy="320" r="5" fill="#60745a"/>
+</svg>

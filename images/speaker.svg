@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-labelledby="title desc">
+<title id="title">Колонка «Волна»</title><desc id="desc">Оригинальная иллюстрация компактной колонки с тканевым корпусом и ручкой.</desc>
+<defs><pattern id="weave" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 2h8M2 0v8" stroke="#b4a38d" stroke-width="1"/></pattern></defs>
+<rect width="640" height="480" fill="#ede5db"/><circle cx="339" cy="209" r="154" fill="#e1d4c2"/><ellipse cx="326" cy="406" rx="164" ry="22" fill="#ccbaa1"/>
+<path d="M247 178v-42c0-66 151-66 151 0v42" fill="none" stroke="#8b6b4d" stroke-width="17"/><path d="M250 177v-41c0-58 145-58 145 0v41" fill="none" stroke="#b38d62" stroke-width="6"/>
+<rect x="182" y="157" width="280" height="240" rx="53" fill="#9b896f"/><rect x="188" y="160" width="268" height="230" rx="49" fill="#c8b79e"/><rect x="196" y="169" width="252" height="210" rx="43" fill="url(#weave)"/>
+<circle cx="322" cy="272" r="66" fill="#87765f" opacity=".35"/><circle cx="322" cy="272" r="48" fill="#7b6a56" opacity=".25"/><rect x="287" y="181" width="70" height="22" rx="11" fill="#68755b"/><path d="M304 191h7m24 0h7m-3-3v6" stroke="#eee9dc" stroke-width="2" stroke-linecap="round"/><rect x="290" y="346" width="64" height="17" rx="5" fill="#6a755e"/><path d="M305 354h34" stroke="#d5dfc8" stroke-width="2"/>
+</svg>

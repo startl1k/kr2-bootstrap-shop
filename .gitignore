@@ -1,0 +1,7 @@
+# Локальные файлы редакторов и ОС
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.log
