@@ -1,15 +1,27 @@
-const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
-const root=path.resolve(__dirname,'..');
-const pages=['index.html','catalog.html','product.html','order.html'];
-for(const f of pages){
- const h=fs.readFileSync(path.join(root,f),'utf8');
- for(const token of ['bootstrap@5.3.3','css/custom.css','skip-link','#main-content'])assert.ok(h.includes(token),f+' '+token);
- assert.ok(!h.includes('onerror='));
- assert.match(h,/<h1\b/);
- const srcs=[...h.matchAll(/<(?:img|source)\b[^>]*src(?:set)?="([^"]+)"/g)].flatMap(m=>m[1].split(',').map(x=>x.trim().split(' ')[0])).filter(Boolean);
- for(const src of srcs)if(!src.startsWith('http')&&!src.startsWith('#'))assert.ok(fs.existsSync(path.resolve(root,src)),src);
+const fs = require('node:fs');
+const path = require('node:path');
+const assert = require('node:assert/strict');
+const root = path.resolve(__dirname, '..');
+const pages = ['index.html', 'catalog.html', 'product.html', 'order.html', 'reviews.html', 'faq.html', 'about.html', 'services.html', 'contacts.html'];
+for (const file of pages) {
+ const html = fs.readFileSync(path.join(root, file), 'utf8');
+ for (const token of ['bootstrap@5.3.3', 'css/custom.css', 'skip-link', '#main-content', 'images/logo.svg', 'Все права защищены.', 'support@tihostore.ru']) {
+  assert.ok(html.includes(token), file + ': missing ' + token);
+ }
+ assert.equal([...html.matchAll(/<h1\b/g)].length, 1, file + ': one h1');
+ assert.ok(!html.includes('onerror='));
+ for (const match of html.matchAll(/(?:src|href)="([^"#]+)"/g)) {
+  const target = match[1];
+  if (/^(https?:|mailto:|tel:)/.test(target)) continue;
+  assert.ok(fs.existsSync(path.resolve(root, target.split(/[?#]/)[0])), file + ': ' + target);
+ }
+ for (const target of ['index', 'catalog', 'reviews', 'faq', 'about', 'services', 'contacts', 'order']) {
+  assert.ok(html.includes('href="' + target + '.html"'), file + ': navigation to ' + target);
+ }
 }
-for(const f of pages)assert.ok(fs.readFileSync(path.join(root,f),'utf8').includes(`href="${f}"`));
-assert.ok(fs.readFileSync(path.join(root,'js/main.js'),'utf8').includes('textContent'));
-assert.ok(!fs.readFileSync(path.join(root,'js/main.js'),'utf8').includes('innerHTML'));
-console.log('PASS 4 Bootstrap pages, CDN references, links, resources, safe text output');
+const catalog = fs.readFileSync(path.join(root, 'catalog.html'), 'utf8');
+assert.equal([...catalog.matchAll(/class="[^"]*\bcatalog-item\b/g)].length, 12);
+const js = fs.readFileSync(path.join(root, 'js/main.js'), 'utf8');
+assert.ok(js.includes('textContent'));
+assert.ok(!js.includes('innerHTML'));
+console.log('PASS 9 Bootstrap pages, navigation, 12 catalog cards, local resources and safe text output');

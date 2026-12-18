@@ -3,11 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Каталог ламп, клавиатур, наушников и колонок.">
+<meta name="description" content="12 предметов для рабочего места. Фильтры по категории и цене, поиск и сортировка.">
+<meta name="theme-color" content="#244d40">
 <title>Каталог — Тихо</title>
+<link rel="icon" href="images/logo.svg" type="image/svg+xml">
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 <link href="css/custom.css" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer>
+</script>
+<script src="js/products.js" defer>
 </script>
 <script src="js/main.js" defer>
 </script>
@@ -17,15 +21,15 @@
 <header class="site-header">
 <nav class="navbar navbar-expand-lg" aria-label="Основная навигация">
 <div class="container">
-<a class="navbar-brand" href="index.html">тихо<span class="brand-dot" aria-hidden="true">
-</span>
+<a class="navbar-brand" href="index.html">
+<img src="images/logo.svg" width="145" height="44" alt="Тихо — главная">
 </a>
 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Открыть меню">
 <span class="navbar-toggler-icon">
 </span>
 </button>
-<div class="collapse navbar-collapse justify-content-end" id="mainNav">
-<ul class="navbar-nav">
+<div class="collapse navbar-collapse" id="mainNav">
+<ul class="navbar-nav mx-lg-auto">
 <li class="nav-item">
 <a class="nav-link" href="index.html">Главная</a>
 </li>
@@ -33,102 +37,411 @@
 <a class="nav-link active" href="catalog.html" aria-current="page">Каталог</a>
 </li>
 <li class="nav-item">
-<a class="nav-link" href="product.html">Товар</a>
+<a class="nav-link" href="reviews.html">Отзывы</a>
 </li>
 <li class="nav-item">
-<a class="nav-link" href="order.html">Оформление заявки</a>
+<a class="nav-link" href="faq.html">Вопросы и ответы</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="about.html">О нас</a>
 </li>
 </ul>
+<a class="btn btn-primary nav-order" href="order.html">Оставить заявку ↗</a>
 </div>
 </div>
 </nav>
 </header>
 <main id="main-content" tabindex="-1">
-<nav class="container pt-4" aria-label="Хлебные крошки">
+<div class="container">
+<nav class="pt-4" aria-label="Хлебные крошки">
 <ol class="breadcrumb">
 <li class="breadcrumb-item">
 <a href="index.html">Главная</a>
 </li>
-<li class="breadcrumb-item active" aria-current="page">Каталог</li>
+<li class="breadcrumb-item active" aria-current="page">Вещи для своего ритма</li>
 </ol>
 </nav>
-<section class="container py-5">
-<h1 class="mb-4">Каталог</h1>
-<div class="alert alert-info" role="note">Учебная витрина: реальные покупки недоступны.</div>
-<div class="row g-4">
-<div class="col-12 col-sm-6 col-lg-3">
+<header class="page-intro">
+<p class="eyebrow">Свет / Звук / Порядок</p>
+<h1>Вещи для своего ритма</h1>
+<p class="intro-copy">Двенадцать предметов. Один принцип: делать повседневное немного приятнее.</p>
+</header>
+</div>
+<section class="container pb-5">
+<div class="catalog-layout">
+<aside class="catalog-sidebar" aria-label="Фильтры каталога">
+<form id="filters" class="filter-panel">
+<div class="filter-heading">
+<h2>Фильтры</h2>
+<button class="filter-reset" type="reset">Сбросить</button>
+</div>
+<div class="mb-4">
+<label for="search" class="form-label">Найти вещь</label>
+<input id="search" class="form-control" type="search" placeholder="Название товара" autocomplete="off">
+</div>
+<fieldset>
+<legend>Категория</legend>
+<label class="filter-option">
+<input class="form-check-input" type="radio" name="category" value="all" checked>
+<span>Все предметы</span>
+</label>
+<label class="filter-option">
+<input class="form-check-input" type="radio" name="category" value="Свет" >
+<span>Свет</span>
+</label>
+<label class="filter-option">
+<input class="form-check-input" type="radio" name="category" value="Звук" >
+<span>Звук</span>
+</label>
+<label class="filter-option">
+<input class="form-check-input" type="radio" name="category" value="Периферия" >
+<span>Периферия</span>
+</label>
+<label class="filter-option">
+<input class="form-check-input" type="radio" name="category" value="Порядок" >
+<span>Порядок</span>
+</label>
+</fieldset>
+<div class="filter-price">
+<label for="max-price" class="form-label">Цена до <output id="price-output" for="max-price">7 000 ₽</output>
+</label>
+<input id="max-price" class="form-range" type="range" min="1500" max="7000" step="100" value="7000">
+<div class="d-flex justify-content-between small text-secondary">
+<span>1 500 ₽</span>
+<span>7 000 ₽</span>
+</div>
+</div>
+<p class="filter-note">Меньше отвлекающего.<br>Больше подходящего вам.</p>
+</form>
+</aside>
+<div class="catalog-results">
+<div class="catalog-toolbar">
+<p id="result-count" role="status" aria-live="polite">12 товаров</p>
+<div class="sort-control">
+<label for="sort">Порядок</label>
+<select class="form-select form-select-sm" id="sort">
+<option value="featured">Выбор Тихо</option>
+<option value="price-asc">Сначала дешевле</option>
+<option value="price-desc">Сначала дороже</option>
+<option value="name">По названию</option>
+</select>
+</div>
+</div>
+<div class="row g-4 catalog-grid" id="catalog-grid">
+<div class="col-12 col-sm-6 col-xl-4 catalog-item" data-category="Свет" data-price="2490" data-name="Лампа «Луч»" data-id="luch">
 <article class="card product-card h-100">
-<img class="card-img-top" src="images/lamp.svg" width="480" height="360" alt="Лампа">
+<a class="product-visual" href="product.html?id=luch" aria-label="Подробнее: Лампа «Луч»">
+<img class="card-img-top" src="images/lamp.svg" width="640" height="480" alt="Лампа «Луч»" loading="lazy">
+<span class="product-badge">Хит коллекции</span>
+<span class="product-arrow" aria-hidden="true">↗</span>
+</a>
 <div class="card-body d-flex flex-column">
-<h3 class="card-title">Лампа</h3>
-<p class="text-secondary">Для комфортного рабочего места.</p>
-<p class="price">2490 ₽</p>
-<span class="badge text-bg-success align-self-start mb-3">Хит</span>
-<a href="product.html" class="mb-3">Подробнее о лампе</a>
-<button class="btn btn-primary mt-auto" type="button" data-bs-toggle="modal" data-bs-target="#orderModal" data-product="Лампа">Заказать</button>
+<p class="product-category">Свет</p>
+<h2 class="card-title">
+<a href="product.html?id=luch">Лампа «Луч»</a>
+</h2>
+<p class="product-description">Мягкий свет, три режима яркости и питание USB-C.</p>
+<div class="product-buy mt-auto">
+<span class="price">2 490 ₽</span>
+<a class="btn btn-outline-primary btn-sm" href="order.html?id=luch">Выбрать +</a>
+</div>
 </div>
 </article>
 </div>
-<div class="col-12 col-sm-6 col-lg-3">
+<div class="col-12 col-sm-6 col-xl-4 catalog-item" data-category="Периферия" data-price="4990" data-name="Клавиатура «Форма»" data-id="forma">
 <article class="card product-card h-100">
-<img class="card-img-top" src="images/keyboard.svg" width="480" height="360" alt="Клавиатура">
+<a class="product-visual" href="product.html?id=forma" aria-label="Подробнее: Клавиатура «Форма»">
+<img class="card-img-top" src="images/keyboard.svg" width="640" height="480" alt="Клавиатура «Форма»" loading="lazy">
+<span class="product-badge">Выбор Тихо</span>
+<span class="product-arrow" aria-hidden="true">↗</span>
+</a>
 <div class="card-body d-flex flex-column">
-<h3 class="card-title">Клавиатура</h3>
-<p class="text-secondary">Для комфортного рабочего места.</p>
-<p class="price">4990 ₽</p>
-<button class="btn btn-primary mt-auto" type="button" data-bs-toggle="modal" data-bs-target="#orderModal" data-product="Клавиатура">Заказать</button>
+<p class="product-category">Периферия</p>
+<h2 class="card-title">
+<a href="product.html?id=forma">Клавиатура «Форма»</a>
+</h2>
+<p class="product-description">Тихие клавиши и компактный формат для свободного стола.</p>
+<div class="product-buy mt-auto">
+<span class="price">4 990 ₽</span>
+<a class="btn btn-outline-primary btn-sm" href="order.html?id=forma">Выбрать +</a>
+</div>
 </div>
 </article>
 </div>
-<div class="col-12 col-sm-6 col-lg-3">
+<div class="col-12 col-sm-6 col-xl-4 catalog-item" data-category="Звук" data-price="6990" data-name="Наушники «Волна»" data-id="volna">
 <article class="card product-card h-100">
-<img class="card-img-top" src="images/headphones.svg" width="480" height="360" alt="Наушники">
+<a class="product-visual" href="product.html?id=volna" aria-label="Подробнее: Наушники «Волна»">
+<img class="card-img-top" src="images/headphones.svg" width="640" height="480" alt="Наушники «Волна»" loading="lazy">
+<span class="product-arrow" aria-hidden="true">↗</span>
+</a>
 <div class="card-body d-flex flex-column">
-<h3 class="card-title">Наушники</h3>
-<p class="text-secondary">Для комфортного рабочего места.</p>
-<p class="price">6990 ₽</p>
-<button class="btn btn-primary mt-auto" type="button" data-bs-toggle="modal" data-bs-target="#orderModal" data-product="Наушники">Заказать</button>
+<p class="product-category">Звук</p>
+<h2 class="card-title">
+<a href="product.html?id=volna">Наушники «Волна»</a>
+</h2>
+<p class="product-description">Мягкие амбушюры и до 30 часов любимой музыки.</p>
+<div class="product-buy mt-auto">
+<span class="price">6 990 ₽</span>
+<a class="btn btn-outline-primary btn-sm" href="order.html?id=volna">Выбрать +</a>
+</div>
 </div>
 </article>
 </div>
-<div class="col-12 col-sm-6 col-lg-3">
+<div class="col-12 col-sm-6 col-xl-4 catalog-item" data-category="Звук" data-price="3490" data-name="Колонка «Тон»" data-id="ton">
 <article class="card product-card h-100">
-<img class="card-img-top" src="images/speaker.svg" width="480" height="360" alt="Колонка">
+<a class="product-visual" href="product.html?id=ton" aria-label="Подробнее: Колонка «Тон»">
+<img class="card-img-top" src="images/speaker.svg" width="640" height="480" alt="Колонка «Тон»" loading="lazy">
+<span class="product-arrow" aria-hidden="true">↗</span>
+</a>
 <div class="card-body d-flex flex-column">
-<h3 class="card-title">Колонка</h3>
-<p class="text-secondary">Для комфортного рабочего места.</p>
-<p class="price">3490 ₽</p>
-<button class="btn btn-primary mt-auto" type="button" data-bs-toggle="modal" data-bs-target="#orderModal" data-product="Колонка">Заказать</button>
+<p class="product-category">Звук</p>
+<h2 class="card-title">
+<a href="product.html?id=ton">Колонка «Тон»</a>
+</h2>
+<p class="product-description">Тёплый звук в небольшом корпусе с тканевой отделкой.</p>
+<div class="product-buy mt-auto">
+<span class="price">3 490 ₽</span>
+<a class="btn btn-outline-primary btn-sm" href="order.html?id=ton">Выбрать +</a>
+</div>
 </div>
 </article>
+</div>
+<div class="col-12 col-sm-6 col-xl-4 catalog-item" data-category="Свет" data-price="3990" data-name="Лампа «Орбита»" data-id="orbita">
+<article class="card product-card h-100">
+<a class="product-visual" href="product.html?id=orbita" aria-label="Подробнее: Лампа «Орбита»">
+<img class="card-img-top" src="images/orbita.svg" width="640" height="480" alt="Лампа «Орбита»" loading="lazy">
+<span class="product-badge">Новинка</span>
+<span class="product-arrow" aria-hidden="true">↗</span>
+</a>
+<div class="card-body d-flex flex-column">
+<p class="product-category">Свет</p>
+<h2 class="card-title">
+<a href="product.html?id=orbita">Лампа «Орбита»</a>
+</h2>
+<p class="product-description">Рассеянный свет и лаконичный силуэт для вечерних идей.</p>
+<div class="product-buy mt-auto">
+<span class="price">3 990 ₽</span>
+<a class="btn btn-outline-primary btn-sm" href="order.html?id=orbita">Выбрать +</a>
+</div>
+</div>
+</article>
+</div>
+<div class="col-12 col-sm-6 col-xl-4 catalog-item" data-category="Периферия" data-price="1990" data-name="Мышь «Линия»" data-id="linia">
+<article class="card product-card h-100">
+<a class="product-visual" href="product.html?id=linia" aria-label="Подробнее: Мышь «Линия»">
+<img class="card-img-top" src="images/mouse.svg" width="640" height="480" alt="Мышь «Линия»" loading="lazy">
+<span class="product-arrow" aria-hidden="true">↗</span>
+</a>
+<div class="card-body d-flex flex-column">
+<p class="product-category">Периферия</p>
+<h2 class="card-title">
+<a href="product.html?id=linia">Мышь «Линия»</a>
+</h2>
+<p class="product-description">Беспроводное подключение и практически бесшумный клик.</p>
+<div class="product-buy mt-auto">
+<span class="price">1 990 ₽</span>
+<a class="btn btn-outline-primary btn-sm" href="order.html?id=linia">Выбрать +</a>
+</div>
+</div>
+</article>
+</div>
+<div class="col-12 col-sm-6 col-xl-4 catalog-item" data-category="Порядок" data-price="2290" data-name="Часы «Ритм»" data-id="ritm">
+<article class="card product-card h-100">
+<a class="product-visual" href="product.html?id=ritm" aria-label="Подробнее: Часы «Ритм»">
+<img class="card-img-top" src="images/clock.svg" width="640" height="480" alt="Часы «Ритм»" loading="lazy">
+<span class="product-arrow" aria-hidden="true">↗</span>
+</a>
+<div class="card-body d-flex flex-column">
+<p class="product-category">Порядок</p>
+<h2 class="card-title">
+<a href="product.html?id=ritm">Часы «Ритм»</a>
+</h2>
+<p class="product-description">Чёткий циферблат и тихий ход без лишнего тиканья.</p>
+<div class="product-buy mt-auto">
+<span class="price">2 290 ₽</span>
+<a class="btn btn-outline-primary btn-sm" href="order.html?id=ritm">Выбрать +</a>
+</div>
+</div>
+</article>
+</div>
+<div class="col-12 col-sm-6 col-xl-4 catalog-item" data-category="Порядок" data-price="3290" data-name="Подставка «Опора»" data-id="opora">
+<article class="card product-card h-100">
+<a class="product-visual" href="product.html?id=opora" aria-label="Подробнее: Подставка «Опора»">
+<img class="card-img-top" src="images/stand.svg" width="640" height="480" alt="Подставка «Опора»" loading="lazy">
+<span class="product-arrow" aria-hidden="true">↗</span>
+</a>
+<div class="card-body d-flex flex-column">
+<p class="product-category">Порядок</p>
+<h2 class="card-title">
+<a href="product.html?id=opora">Подставка «Опора»</a>
+</h2>
+<p class="product-description">Приподнимает ноутбук и освобождает место для работы.</p>
+<div class="product-buy mt-auto">
+<span class="price">3 290 ₽</span>
+<a class="btn btn-outline-primary btn-sm" href="order.html?id=opora">Выбрать +</a>
+</div>
+</div>
+</article>
+</div>
+<div class="col-12 col-sm-6 col-xl-4 catalog-item" data-category="Звук" data-price="4490" data-name="Наушники «Пауза»" data-id="pauza">
+<article class="card product-card h-100">
+<a class="product-visual" href="product.html?id=pauza" aria-label="Подробнее: Наушники «Пауза»">
+<img class="card-img-top" src="images/earbuds.svg" width="640" height="480" alt="Наушники «Пауза»" loading="lazy">
+<span class="product-badge">Новинка</span>
+<span class="product-arrow" aria-hidden="true">↗</span>
+</a>
+<div class="card-body d-flex flex-column">
+<p class="product-category">Звук</p>
+<h2 class="card-title">
+<a href="product.html?id=pauza">Наушники «Пауза»</a>
+</h2>
+<p class="product-description">Лёгкие вкладыши в компактном зарядном футляре.</p>
+<div class="product-buy mt-auto">
+<span class="price">4 490 ₽</span>
+<a class="btn btn-outline-primary btn-sm" href="order.html?id=pauza">Выбрать +</a>
+</div>
+</div>
+</article>
+</div>
+<div class="col-12 col-sm-6 col-xl-4 catalog-item" data-category="Порядок" data-price="1490" data-name="Коврик «Контур»" data-id="kontur">
+<article class="card product-card h-100">
+<a class="product-visual" href="product.html?id=kontur" aria-label="Подробнее: Коврик «Контур»">
+<img class="card-img-top" src="images/mat.svg" width="640" height="480" alt="Коврик «Контур»" loading="lazy">
+<span class="product-arrow" aria-hidden="true">↗</span>
+</a>
+<div class="card-body d-flex flex-column">
+<p class="product-category">Порядок</p>
+<h2 class="card-title">
+<a href="product.html?id=kontur">Коврик «Контур»</a>
+</h2>
+<p class="product-description">Мягкая поверхность, спокойный цвет и устойчивое основание.</p>
+<div class="product-buy mt-auto">
+<span class="price">1 490 ₽</span>
+<a class="btn btn-outline-primary btn-sm" href="order.html?id=kontur">Выбрать +</a>
+</div>
+</div>
+</article>
+</div>
+<div class="col-12 col-sm-6 col-xl-4 catalog-item" data-category="Периферия" data-price="2790" data-name="Зарядка «Ток»" data-id="tok">
+<article class="card product-card h-100">
+<a class="product-visual" href="product.html?id=tok" aria-label="Подробнее: Зарядка «Ток»">
+<img class="card-img-top" src="images/charger.svg" width="640" height="480" alt="Зарядка «Ток»" loading="lazy">
+<span class="product-arrow" aria-hidden="true">↗</span>
+</a>
+<div class="card-body d-flex flex-column">
+<p class="product-category">Периферия</p>
+<h2 class="card-title">
+<a href="product.html?id=tok">Зарядка «Ток»</a>
+</h2>
+<p class="product-description">Беспроводная зарядка для совместимых смартфонов.</p>
+<div class="product-buy mt-auto">
+<span class="price">2 790 ₽</span>
+<a class="btn btn-outline-primary btn-sm" href="order.html?id=tok">Выбрать +</a>
+</div>
+</div>
+</article>
+</div>
+<div class="col-12 col-sm-6 col-xl-4 catalog-item" data-category="Порядок" data-price="1890" data-name="Органайзер «Арка»" data-id="arka">
+<article class="card product-card h-100">
+<a class="product-visual" href="product.html?id=arka" aria-label="Подробнее: Органайзер «Арка»">
+<img class="card-img-top" src="images/organizer.svg" width="640" height="480" alt="Органайзер «Арка»" loading="lazy">
+<span class="product-arrow" aria-hidden="true">↗</span>
+</a>
+<div class="card-body d-flex flex-column">
+<p class="product-category">Порядок</p>
+<h2 class="card-title">
+<a href="product.html?id=arka">Органайзер «Арка»</a>
+</h2>
+<p class="product-description">Для ручек, заметок и маленьких вещей с большим значением.</p>
+<div class="product-buy mt-auto">
+<span class="price">1 890 ₽</span>
+<a class="btn btn-outline-primary btn-sm" href="order.html?id=arka">Выбрать +</a>
+</div>
+</div>
+</article>
+</div>
+</div>
+<div class="empty-state" id="empty-state" hidden>
+<h2>Пока ничего не нашлось</h2>
+<p>Попробуйте другую категорию, цену или название.</p>
+<button class="btn btn-outline-primary" type="button" id="reset-empty">Сбросить фильтры</button>
+</div>
+<div class="catalog-end">
+<span aria-hidden="true">✳</span>
+<p>Вы посмотрели всю коллекцию.<br>
+<strong>Хорошим вещам не нужно быть многочисленными.</strong>
+</p>
+<a href="services.html">Нужна помощь с выбором? ↗</a>
+</div>
 </div>
 </div>
 </section>
 </main>
-<footer class="site-footer py-4">
-<div class="container d-flex flex-wrap gap-3 justify-content-between">
-<p class="mb-0">© 2026 Тихо · Учебный Bootstrap-проект</p>
+<footer class="site-footer">
+<div class="container">
+<div class="row g-5 footer-top">
+<div class="col-12 col-lg-4">
+<a href="index.html">
+<img src="images/logo.svg" width="174" height="52" alt="Тихо — главная">
+</a>
+<p class="footer-description">Вещи без лишнего шума.<br>Для работы, вдохновения и своего ритма.</p>
+<span class="footer-tag">Небольшая коллекция. Большое внимание.</span>
+</div>
+<div class="col-6 col-md-3 col-lg-2">
+<h2 class="footer-title">Магазин</h2>
+<ul class="footer-links">
+<li>
+<a href="index.html">Главная</a>
+</li>
+<li>
 <a href="catalog.html">Каталог</a>
+</li>
+<li>
+<a href="services.html">Услуги</a>
+</li>
+<li>
+<a href="about.html">О нас</a>
+</li>
+</ul>
+</div>
+<div class="col-6 col-md-3 col-lg-2">
+<h2 class="footer-title">Помощь</h2>
+<ul class="footer-links">
+<li>
+<a href="faq.html">Вопросы и ответы</a>
+</li>
+<li>
+<a href="reviews.html">Отзывы</a>
+</li>
+<li>
+<a href="services.html#delivery">Доставка</a>
+</li>
+<li>
+<a href="order.html">Оставить заявку</a>
+</li>
+</ul>
+</div>
+<div class="col-12 col-md-6 col-lg-4">
+<h2 class="footer-title">
+<a href="contacts.html">Контакты ↗</a>
+</h2>
+<address>Москва, ул. Большая Никитская, д. 22<br>
+<span class="small">Условный адрес учебного проекта</span>
+<br>
+<span class="contact-email">support@tihostore.ru</span>
+<br>
+<span class="small">Демо-почта, работоспособность не подтверждена</span>
+</address>
+<p class="small mb-0">Пн–Пт, 10:00–19:00 · по Москве</p>
+</div>
+</div>
+<div class="footer-bottom">
+<p>© 2026 Тихо. Все права защищены.</p>
+<p>Учебная витрина · без оплаты и реальных заказов</p>
+</div>
 </div>
 </footer>
-<div class="modal fade" id="orderModal" tabindex="-1" aria-labelledby="modalTitle" aria-hidden="true">
-<div class="modal-dialog modal-dialog-centered">
-<div class="modal-content">
-<div class="modal-header">
-<h2 class="modal-title fs-5" id="modalTitle">Выбранный товар</h2>
-<button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="Закрыть">
-</button>
-</div>
-<div class="modal-body">
-<p id="modal-product">Товар</p>
-<p>Заказ выполняется в демонстрационной форме; деньги и данные не отправляются.</p>
-</div>
-<div class="modal-footer">
-<button class="btn btn-outline-primary" data-bs-dismiss="modal" type="button">Продолжить выбор</button>
-<a class="btn btn-primary" href="order.html">К заявке</a>
-</div>
-</div>
-</div>
-</div>
+<button class="btn btn-primary back-to-top" id="back-to-top" type="button" aria-label="Подняться наверх" hidden>
+<span aria-hidden="true">↑</span> Наверх</button>
 </body>
 </html>
