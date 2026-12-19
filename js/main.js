@@ -26,6 +26,12 @@ if (document.getElementById('product-detail')) {
  const image = document.getElementById('detail-image');
  image.src = 'images/' + p.image + '.svg'; image.alt = p.name;
  document.getElementById('detail-order').href = 'order.html?id=' + p.id;
+ const feedbackTemplate = document.getElementById('feedback-' + p.id);
+ if (feedbackTemplate) {
+  document.getElementById('product-feedback').replaceChildren(feedbackTemplate.content.cloneNode(true));
+ }
+ // Templates are only a source for the selected product; remove unused content.
+ document.querySelectorAll('template[id^="feedback-"]').forEach(template => template.remove());
  const list = document.getElementById('detail-specs');
  list.replaceChildren();
  specs[p.id].forEach(([label, value]) => {

@@ -15,7 +15,7 @@ for (const file of pages) {
   if (/^(https?:|mailto:|tel:)/.test(target)) continue;
   assert.ok(fs.existsSync(path.resolve(root, target.split(/[?#]/)[0])), file + ': ' + target);
  }
- for (const target of ['index', 'catalog', 'reviews', 'faq', 'about', 'services', 'contacts', 'order']) {
+ for (const target of ['index', 'catalog', 'about', 'services', 'contacts', 'order']) {
   assert.ok(html.includes('href="' + target + '.html"'), file + ': navigation to ' + target);
  }
 }

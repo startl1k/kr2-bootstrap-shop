@@ -16,7 +16,7 @@
 <script src="js/main.js" defer>
 </script>
 </head>
-<body>
+<body class="page-services">
 <a class="skip-link" href="#main-content">Перейти к содержимому</a>
 <header class="site-header">
 <nav class="navbar navbar-expand-lg" aria-label="Основная навигация">
@@ -37,13 +37,10 @@
 <a class="nav-link" href="catalog.html">Каталог</a>
 </li>
 <li class="nav-item">
-<a class="nav-link" href="reviews.html">Отзывы</a>
-</li>
-<li class="nav-item">
-<a class="nav-link" href="faq.html">Вопросы и ответы</a>
-</li>
-<li class="nav-item">
 <a class="nav-link" href="about.html">О нас</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="contacts.html">Контакты</a>
 </li>
 </ul>
 <a class="btn btn-primary nav-order" href="order.html">Оставить заявку ↗</a>
@@ -90,8 +87,8 @@
 <article class="feature-panel h-100">
 <span class="feature-number">03 / ПОДДЕРЖКА</span>
 <h2 class="h4">Ответы на вопросы</h2>
-<p>Все особенности витрины, формы и условий собраны в кратком справочнике.</p>
-<a href="faq.html">Открыть FAQ ↗</a>
+<p>Вопросы о характеристиках и использовании разобраны в карточках товаров.</p>
+<a href="catalog.html">Выбрать товар ↗</a>
 </article>
 </div>
 </div>
@@ -127,8 +124,8 @@
 <p class="footer-description">Вещи без лишнего шума.<br>Для работы, вдохновения и своего ритма.</p>
 <span class="footer-tag">Небольшая коллекция. Большое внимание.</span>
 </div>
-<div class="col-6 col-md-3 col-lg-2">
-<h2 class="footer-title">Магазин</h2>
+<div class="col-12 col-md-5 col-lg-3">
+<h2 class="footer-title">Навигация по сайту</h2>
 <ul class="footer-links">
 <li>
 <a href="index.html">Главная</a>
@@ -137,42 +134,71 @@
 <a href="catalog.html">Каталог</a>
 </li>
 <li>
-<a href="services.html">Услуги</a>
-</li>
-<li>
 <a href="about.html">О нас</a>
 </li>
-</ul>
-</div>
-<div class="col-6 col-md-3 col-lg-2">
-<h2 class="footer-title">Помощь</h2>
-<ul class="footer-links">
 <li>
-<a href="faq.html">Вопросы и ответы</a>
-</li>
-<li>
-<a href="reviews.html">Отзывы</a>
-</li>
-<li>
-<a href="services.html#delivery">Доставка</a>
-</li>
-<li>
-<a href="order.html">Оставить заявку</a>
+<a href="contacts.html">Контакты</a>
 </li>
 </ul>
 </div>
-<div class="col-12 col-md-6 col-lg-4">
+<div class="col-12 col-md-7 col-lg-4 ms-lg-auto">
 <h2 class="footer-title">
 <a href="contacts.html">Контакты ↗</a>
 </h2>
-<address>Москва, ул. Большая Никитская, д. 22<br>
-<span class="small">Условный адрес учебного проекта</span>
-<br>
+<address class="footer-contacts">
+<div class="footer-contact">
+<svg class="contact-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/>
+<circle cx="12" cy="10" r="2.5"/>
+</svg>
+<div>
+<span class="visually-hidden">Адрес: </span>Москва, ул. Большая Никитская, д. 22<small>Условный адрес учебного проекта</small>
+</div>
+</div>
+<div class="footer-contact">
+<svg class="contact-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/>
+</svg>
+<div>
+<span class="visually-hidden">Телефон: </span>
+<span>+7 (495) 748-26-39</span>
+<small>Демонстрационный номер, не для звонков</small>
+</div>
+</div>
+<div class="footer-contact">
+<svg class="contact-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<circle cx="12" cy="12" r="9"/>
+<path d="M12 7v5l3 2"/>
+</svg>
+<div>
+<span class="visually-hidden">Время работы: </span>Пн–Пт, 10:00–19:00 · по Москве</div>
+</div>
+<div class="footer-contact">
+<svg class="contact-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<rect x="3" y="5" width="18" height="14" rx="2"/>
+<path d="m3 6 9 7 9-7"/>
+</svg>
+<div>
+<span class="visually-hidden">Почта: </span>
 <span class="contact-email">support@tihostore.ru</span>
-<br>
-<span class="small">Демо-почта, работоспособность не подтверждена</span>
+<small>Демо-почта, работоспособность не подтверждена</small>
+</div>
+</div>
 </address>
-<p class="small mb-0">Пн–Пт, 10:00–19:00 · по Москве</p>
+<section class="social-block" aria-label="Социальные сети">
+<h2 class="footer-title">Социальные сети</h2>
+<div class="social-links">
+<a class="social-link" href="https://t.me/" target="_blank" rel="noopener noreferrer" aria-label="Telegram — главная страница платформы, в новой вкладке">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+<path d="m21 3-4 18-6-5-3 3v-5l10-8-12 6-5-2Z"/>
+</svg>Telegram ↗</a>
+<a class="social-link" href="https://vk.com/" target="_blank" rel="noopener noreferrer" aria-label="ВКонтакте — главная страница платформы, в новой вкладке">
+<svg width="24" height="20" viewBox="0 0 28 24" fill="currentColor" aria-hidden="true">
+<text x="1" y="18" font-family="Arial,sans-serif" font-size="19" font-weight="700">VK</text>
+</svg>ВКонтакте ↗</a>
+</div>
+<p class="social-note">Пока ссылки ведут на платформы, а не на сообщества магазина.</p>
+</section>
 </div>
 </div>
 <div class="footer-bottom">

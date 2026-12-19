@@ -34,6 +34,41 @@ try:
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), f'Overflow: {name}'
             assert page.locator('.site-header').evaluate('(el) => getComputedStyle(el).position') == 'sticky'
             assert page.locator('.navbar').evaluate('(el) => getComputedStyle(el).display') == 'flex', 'Bootstrap did not load'
+            assert page.locator('.navbar-nav .nav-link').all_text_contents() == ['Главная', 'Каталог', 'О нас', 'Контакты']
+            assert page.locator('.footer-links a').all_text_contents() == ['Главная', 'Каталог', 'О нас', 'Контакты']
+            assert page.locator('.footer-contacts .visually-hidden').all_text_contents() == ['Адрес: ', 'Телефон: ', 'Время работы: ', 'Почта: ']
+            assert page.locator('.site-footer a[href="faq.html"], .site-footer a[href="reviews.html"]').count() == 0
+            assert page.locator('.site-footer .contact-icon').count() == 4
+            assert page.locator('.site-footer .social-link').count() == 2
+            footer_contacts = page.locator('.footer-top > div').filter(has=page.locator('.footer-contacts'))
+            assert footer_contacts.locator('.social-link').count() == 2
+            assert footer_contacts.locator('.social-link svg').count() == 2
+            if name == 'contacts':
+                assert page.locator('main .social-link').count() == 2
+                assert page.locator('.contact-block > .eyebrow').all_text_contents() == ['Адрес в макете', 'Телефоны в макете', 'Время работы в макете', 'Почта проекта']
+                assert page.locator('iframe.contact-map').is_visible()
+                assert page.locator('iframe.contact-map').get_attribute('src').startswith('https://yandex.ru/map-widget/v1/')
+                map_link = page.locator('.contact-map-link')
+                assert map_link.is_visible()
+                assert map_link.get_attribute('href').startswith('https://yandex.ru/maps/?text=')
+                assert map_link.get_attribute('target') == '_blank'
+                assert 'noopener' in map_link.get_attribute('rel')
+                assert page.locator('.contact-person').count() == 2
+                assert page.locator('.contact-team').is_visible()
+                assert 'Вымышленные' in page.locator('.contact-team-note').inner_text()
+            for link in page.locator('.social-link').all():
+                assert link.get_attribute('href') in ['https://t.me/', 'https://vk.com/']
+                assert link.get_attribute('target') == '_blank'
+                assert 'noopener' in link.get_attribute('rel')
+            if name in ['index', 'about', 'contacts']:
+                if name in ['about', 'contacts']:
+                    screens_high = page.locator('.site-footer').evaluate('(el) => (el.getBoundingClientRect().top + scrollY) / innerHeight')
+                else:
+                    screens_high = page.evaluate('document.documentElement.scrollHeight / innerHeight')
+                target = 3 if name == 'index' else 2
+                assert target <= screens_high <= target + .15, (name, screens_high)
+                print(f'PASS {name}: {screens_high:.2f} screens at 1440x900')
+                page.screenshot(path=str(screens/(name+'-length.png')), full_page=True)
         page.goto(base+'/index.html', wait_until='networkidle')
         page.screenshot(path=str(screens/'home-desktop.png'), full_page=True)
         page.goto(base+'/catalog.html', wait_until='networkidle')
@@ -69,6 +104,12 @@ try:
             page.goto(base+'/product.html?id='+product, wait_until='networkidle')
             assert page.locator('#detail-order').get_attribute('href') == 'order.html?id='+product
             assert page.locator('#detail-specs dt').count() == 3
+            assert page.locator('#product-feedback .review-card').count() == 1
+            assert page.locator('#product-feedback .text-secondary').first.inner_text() == page.locator('#detail-name').inner_text()
+            assert page.locator('#product-feedback .accordion').get_attribute('id') == 'product-faq-'+product
+            page.locator(f'[data-bs-target="#product-faq-{product}-1"]').click()
+            page.wait_for_function('(id) => document.getElementById(id).classList.contains("show")', arg=f'product-faq-{product}-1')
+            assert page.locator(f'#product-faq-{product}-1').inner_text() == page.locator('#detail-description').inner_text()
         page.locator('#detail-order').click()
         assert page.locator('#order-name').inner_text() == 'Органайзер «Арка»'
         page.locator('#delivery').select_option('courier')
@@ -96,9 +137,10 @@ try:
         page.goto(base+'/product.html?id=unknown', wait_until='networkidle')
         assert page.locator('#detail-name').inner_text() == 'Лампа «Луч»'
         page.goto(base+'/faq.html', wait_until='networkidle')
-        page.locator('[data-bs-target="#faq-1"]').click()
-        page.wait_for_function("document.querySelector('#faq-1').classList.contains('show')")
-        assert page.locator('#faq-1').is_visible()
+        assert page.locator('.product-feedback-links a').count() == 12
+        page.locator('.product-feedback-links a').first.click()
+        assert page.url.endswith('/product.html?id=luch#product-feedback')
+        assert page.locator('#product-feedback .review-card').is_visible()
         for width in [375,768,1024,1440,1920]:
             page.set_viewport_size({'width':width,'height':900})
             for name in ['index','catalog','order','reviews','faq','about','services','contacts','product']:
@@ -110,9 +152,9 @@ try:
         page.goto(base+'/index.html', wait_until='networkidle')
         page.locator('.navbar-toggler').click()
         page.wait_for_function("document.querySelector('#mainNav').classList.contains('show')")
-        assert page.locator('.nav-link[href="reviews.html"]').is_visible()
-        page.locator('.nav-link[href="reviews.html"]').click()
-        assert page.url.endswith('/reviews.html')
+        assert page.locator('.nav-link[href="contacts.html"]').is_visible()
+        page.locator('.nav-link[href="contacts.html"]').click()
+        assert page.url.endswith('/contacts.html')
         page.goto(base+'/catalog.html', wait_until='networkidle')
         page.screenshot(path=str(screens/'catalog-mobile.png'), full_page=True)
         assert not errors, errors

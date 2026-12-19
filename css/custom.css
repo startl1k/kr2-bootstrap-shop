@@ -62,3 +62,68 @@ h2 { letter-spacing:-.035em; font-weight:550; } .section-heading h2 { font-size:
 @media (max-width:767.98px) { .catalog-layout { display:block; } .catalog-sidebar { position:static; max-height:none; overflow:visible; margin-bottom:26px; } .filter-panel { padding:22px; } .filter-panel fieldset { display:flex; flex-wrap:wrap; gap:5px 20px; } .filter-panel legend { float:none; width:100%; } .filter-price { margin-top:15px; padding-top:20px; } .filter-note { display:none; } .catalog-grid .card-img-top { min-height:0; } .editorial-panel { grid-template-columns:1fr; } .editorial-art img { max-height:330px; object-fit:contain; } .cta-panel { align-items:start; flex-direction:column; padding:28px; } .principles-strip { font-size:.65rem; } .section-heading { align-items:start; flex-direction:column; } .page-intro { padding-block:30px 35px; } .footer-top { padding-block:40px 30px; } .product-specs { margin-top:45px; } }
 @media (max-width:575.98px) { .container { padding-inline:24px; } .hero h1 { font-size:3.25rem; } .hero-copy { font-size:.94rem; } .hero-visual>img { aspect-ratio:1; } .hero-caption { left:12px; right:12px; bottom:12px; padding:13px; } .visual-label { top:18px; left:18px; } .hero-caption p { font-size:.8rem; } .sort-control { gap:8px; } .sort-control label { display:none; } .catalog-toolbar { gap:10px; } .product-card .card-body { padding:22px; } .order-form,.order-summary { padding:23px; } .page-intro h1 { overflow-wrap:anywhere; } .review-card { padding:24px; } .spec-list>div { font-size:.8rem; } }
 @media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto !important; transition:none !important; animation:none !important; } }
+/* Shared contact symbols stay aligned when addresses wrap on narrow screens. */
+.footer-contacts { display:grid; gap:18px; margin:0; }
+.footer-contact { display:flex; align-items:flex-start; gap:12px; }
+.contact-icon { flex:0 0 20px; margin-top:2px; color:var(--shop-green); }
+.footer-contact>div { min-width:0; }
+.footer-contact small { display:block; font-size:.7rem; color:var(--shop-muted); }
+.site-footer .footer-contact .contact-email { margin-top:0; }
+#product-feedback h2 { font-size:1.7rem; margin-bottom:16px; }
+#product-feedback .eyebrow { margin-bottom:12px; }
+.review-person .review-author { font-size:.88rem; margin:0 0 5px; letter-spacing:0; }
+.product-feedback-links { display:grid; gap:18px; padding-left:20px; }
+.page-closing { padding-bottom:60px; }
+/* Desktop Home length includes the footer; About and Contacts fill two
+   screens before their footers. Content can grow without being clipped. */
+@media (min-width:1200px) {
+ .page-index,.page-about,.page-contacts { display:flex; flex-direction:column; min-height:200svh; }
+ .page-index { min-height:300svh; }
+ .page-index>main,.page-about>main,.page-contacts>main { flex:1; display:flex; flex-direction:column; }
+ .page-index>main { justify-content:space-evenly; }
+ .page-about>main,.page-contacts>main { min-height:calc(200svh - var(--header-height)); }
+ .page-about>.site-footer,.page-contacts>.site-footer { margin-top:0; }
+ .site-footer .footer-contacts { gap:14px; }
+ .site-footer .social-block { margin-top:16px; }
+ .page-index .hero { padding-block:40px; }
+ .page-index .section-space { padding-block:40px; }
+ .page-about .page-intro,.page-contacts .page-intro { padding-block:30px; }
+ .page-about .section-space,.page-contacts .section-space { padding-bottom:35px; }
+ .page-about .page-closing,.page-contacts .page-closing { padding-bottom:35px; }
+ .page-contacts .contact-illustration>img { max-height:220px; width:100%; object-fit:contain; }
+ .page-contacts .contact-illustration>div { padding:25px; }
+ .page-contacts .page-intro { padding-block:20px; }
+ .page-contacts .contact-block { padding-bottom:12px; margin-bottom:14px; }
+ .page-contacts .contact-block h2 { font-size:1.7rem; }
+ .page-contacts .contact-block>p { margin-bottom:10px; line-height:1.6; }
+ .page-contacts .contact-block .eyebrow { margin-bottom:10px; }
+ .page-contacts .contact-block .contact-email { font-size:1.3rem; }
+ .page-contacts .contact-map { height:220px; margin-block:14px 10px; }
+ .page-index .footer-top,.page-about .footer-top,.page-contacts .footer-top { padding-block:35px 30px; }
+ .page-about>main>.section-space,.page-contacts>main>.section-space { flex:1; display:flex; flex-direction:column; justify-content:space-evenly; }
+ .page-about .page-closing,.page-contacts .page-closing { padding-top:20px; }
+ .page-index>.site-header,.page-about>.site-header,.page-contacts>.site-header,
+ .page-index>.site-footer,.page-about>.site-footer,.page-contacts>.site-footer { flex-shrink:0; }
+}
+.social-block { margin-top:24px; }
+.social-block .footer-title { margin-bottom:12px; font-size:.79rem; }
+.social-links { display:flex; flex-wrap:wrap; gap:10px; }
+.social-link { display:inline-flex; align-items:center; gap:8px; padding:9px 12px; border:1px solid #c3cdc0; border-radius:7px; text-decoration:none; font-size:.78rem; font-weight:600; }
+.social-link:hover { background:#dfe5d6; border-color:#7c9473; }
+.social-link svg { flex-shrink:0; }
+.about-story { padding-block:32px; }
+.about-story h2 { font-size:1.7rem; line-height:1.3; margin-bottom:20px; }
+.about-story p:not(.eyebrow) { font-size:.9rem; line-height:1.9; color:var(--shop-muted); }
+.about-story p:last-child { margin-bottom:0; }
+.contact-map { display:block; width:100%; height:260px; margin:20px 0 14px; border:1px solid var(--shop-line); border-radius:9px; background:var(--shop-tint); }
+.contact-map-link { display:inline-block; }
+.contact-team { margin-top:32px; }
+.contact-team>h2 { font-size:1.6rem; }
+.contact-team-note { font-size:.75rem; color:var(--shop-muted); line-height:1.7; }
+.contact-person { padding:22px; border:1px solid var(--shop-line); border-radius:9px; background:#fffefa; }
+.contact-person-role { display:block; font-size:.68rem; color:var(--shop-muted); margin-bottom:12px; }
+.contact-person h3 { font-size:1.1rem; line-height:1.4; }
+.contact-person>p { font-size:.8rem; color:var(--shop-muted); line-height:1.8; }
+.contact-person .footer-contact { margin-bottom:12px; font-size:.75rem; line-height:1.7; }
+.contact-person>a { display:inline-block; margin-top:6px; font-size:.78rem; }
+.social-block .social-note { margin:10px 0 0; font-size:.65rem; color:var(--shop-muted); line-height:1.6; max-width:320px; }
